@@ -196,6 +196,13 @@ details.akey summary{cursor:pointer;font-weight:700;color:var(--navy)}
 .visit{font-size:12px;color:#6b7686;background:#f1f4f8;border:1px solid #e1e6ee;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .visit b{color:var(--navy)}
 .addq{margin:4px 0 22px;padding:10px;border:1px dashed #c9d9ee;border-radius:8px;text-align:center;background:#f7faff}
+.pegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:720px){.pegrid{grid-template-columns:repeat(2,1fr)}}
+.petile{border:1px solid var(--line,#dde3ec);border-radius:10px;padding:14px 10px;text-align:center;background:#fafbfd;cursor:pointer;font:inherit}
+.petile:hover{border-color:var(--navy);background:#f3f6fb}
+.petile .no{font-size:11px;font-weight:700;color:#8a93a3;letter-spacing:.5px}
+.petile .nm{font-size:15px;font-weight:700;color:var(--navy);margin:4px 0 6px}
+.petile .st{font-size:11px;color:#9aa3b2}
 .editbox{margin-top:10px;border:1px dashed var(--line);border-radius:8px;padding:12px;background:#fafbfd;font-size:15px}
 .exparea{min-height:110px;font-family:inherit;font-size:14px}
 .fmtbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
@@ -259,6 +266,14 @@ body.learner .creator-only{display:none!important}
     <div class="muted creator-only" style="margin-top:10px">기출과 같은 방식으로 회차 × 계급마다 3과목 모의고사를 만들 수 있습니다. 기출 시험지와 따로 저장됩니다.</div>
   </div>
 
+  <div class="panel" id="pePanel">
+    <div class="bankinfo" style="margin-bottom:12px">
+      <h2 style="margin:0">소방기술사</h2>
+      <span class="muted" style="font-size:12px">8개 파트</span>
+    </div>
+    <div class="pegrid" id="peGrid"></div>
+  </div>
+
   <div class="panel hidden" id="detail"></div>
 
   <div class="panel">
@@ -267,7 +282,7 @@ body.learner .creator-only{display:none!important}
     <div class="msg" id="homeMsg"></div>
     <div id="recWrap" class="muted">아직 기록이 없습니다.</div>
   </div>
-  <footer class="foot">제작자 곽경훈 · 최종 업데이트 2026-11-26 11:07</footer>
+  <footer class="foot">제작자 곽경훈 · 최종 업데이트 2026-12-07 19:28</footer>
   <div class="adminlink" id="adminLink"><button onclick="askPin()">🔒 관리자</button></div>
 </section>
 
@@ -1516,9 +1531,16 @@ async function visitCount(){
 }
 visitCount();
 
+/* ===================== 소방기술사 (8개 파트) ===================== */
+const PE_PARTS=['연소 기초','건축방재','폭발·방폭','위험물','소방기계 1','소방기계 2','소방전기','화재·기타'];
+function renderPE(){ const g=document.getElementById('peGrid'); if(!g) return;
+  g.innerHTML=PE_PARTS.map((n,i)=>`<button class="petile" onclick="peOpen(${i})"><div class="no">PART ${i+1}</div><div class="nm">${esc(n)}</div><div class="st">준비 중</div></button>`).join(''); }
+function peOpen(i){ modal(`소방기술사 · PART ${i+1} ${PE_PARTS[i]}`,'이 파트의 세부 내용은 준비 중입니다.',[['확인','primary']]); }
+renderPE();
+
 renderHome();
 if(LEARNER && /^https?:/.test(location.protocol)){
-  window.APP_BUILD='2026-11-26 11:07';
+  window.APP_BUILD='2026-12-07 19:28';
   let lastAt=null, pendingReload=null;
   const onHome=()=>!document.getElementById('home').classList.contains('hidden');
   const stamp=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
