@@ -292,7 +292,7 @@ body.learner .creator-only{display:none!important}
     <div class="msg" id="homeMsg"></div>
     <div id="recWrap" class="muted">아직 기록이 없습니다.</div>
   </div>
-  <footer class="foot">제작자 곽경훈 · 최종 업데이트 2026-12-09 12:15</footer>
+  <footer class="foot">제작자 곽경훈 · 최종 업데이트 2026-12-09 12:31</footer>
   <div class="adminlink" id="adminLink"><button onclick="askPin()">🔒 관리자</button></div>
 </section>
 
@@ -351,7 +351,7 @@ body.learner .creator-only{display:none!important}
 
 <section id="pe" class="hidden">
   <div class="pehead">
-    <button class="btn sm" onclick="peBack()">← 목록으로</button>
+    <button class="btn sm" onclick="peHome()">🏠 소방 전자문제집 CBT</button>
     <div><div class="muted" style="font-size:12px" id="peSub">소방기술사</div><h2 style="margin:2px 0 0" id="peTitle"></h2></div>
   </div>
   <div class="panel"><ol class="petoc" id="peToc"></ol></div>
@@ -1561,7 +1561,7 @@ function peOpen(i,noPush){ const p=PE[i]; if(!p) return;
   document.getElementById('peToc').innerHTML=p.t.map(([c,t])=>`<li><span class="code">${c}</span><span class="tt">${peTitleHTML(t)}</span></li>`).join('');
   document.getElementById('peNav').innerHTML=(i>0?`<button class="btn sm" onclick="peOpen(${i-1})">← PART ${i} ${esc(PE[i-1].n)}</button>`:'<span></span>')+(i<PE.length-1?`<button class="btn sm" onclick="peOpen(${i+1})">PART ${i+2} ${esc(PE[i+1].n)} →</button>`:'');
   show('pe'); if(!noPush){ try{ history.pushState({pe:i},'','#pe'+(i+1)); }catch(e){} } }
-function peBack(){ if(history.state&&history.state.pe!=null){ history.back(); } else { show('home'); setTimeout(()=>{ const el=document.getElementById('pePanel'); if(el) el.scrollIntoView(); },0); } }
+function peHome(){ try{ history.pushState(null,'',location.pathname+location.search); }catch(e){} show('home'); }
 window.addEventListener('hashchange',()=>{ const m=location.hash.match(/^#pe(\d)$/); if(m&&PE[+m[1]-1]&&document.getElementById('pe').classList.contains('hidden')) peOpen(+m[1]-1,true); });
 window.addEventListener('popstate',e=>{ if(e.state&&e.state.pe!=null) peOpen(e.state.pe,true); else if(!document.getElementById('pe').classList.contains('hidden')){ show('home'); setTimeout(()=>{ const el=document.getElementById('pePanel'); if(el) el.scrollIntoView(); },0); } });
 renderPE();
@@ -1569,7 +1569,7 @@ setTimeout(()=>{ const m=location.hash.match(/^#pe(\d)$/); if(m&&PE[+m[1]-1]){ t
 
 renderHome();
 if(LEARNER && /^https?:/.test(location.protocol)){
-  window.APP_BUILD='2026-12-09 12:15';
+  window.APP_BUILD='2026-12-09 12:31';
   let lastAt=null, pendingReload=null;
   const onHome=()=>!document.getElementById('home').classList.contains('hidden');
   const stamp=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
