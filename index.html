@@ -213,6 +213,14 @@ details.akey summary{cursor:pointer;font-weight:700;color:var(--navy)}
 .petile .no{font-size:11px;font-weight:700;color:#8a93a3;letter-spacing:.5px}
 .petile .nm{font-size:15px;font-weight:700;color:var(--navy);margin:4px 0 6px}
 .petile .st{font-size:11px;color:#9aa3b2}
+.petile.peq{display:block;width:100%;margin-top:10px;background:#fff8f0;border-color:#f0c9a0}
+.petile.peq:hover{background:#fff1e2;border-color:#d9822b}
+.petile.peq .no{color:#c0661a}
+.petoc .code.rd{flex-basis:64px}
+.petoc .peact{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+.petoc .peact a.btn{text-decoration:none;display:inline-block;white-space:nowrap}
+.pqnote{font-size:13px;margin:0 0 10px}
+@media (max-width:520px){.petoc li.pq .tt{display:none}}
 .editbox{margin-top:10px;border:1px dashed var(--line);border-radius:8px;padding:12px;background:#fafbfd;font-size:15px}
 .exparea{min-height:110px;font-family:inherit;font-size:14px}
 .fmtbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}
@@ -282,6 +290,7 @@ body.learner .creator-only{display:none!important}
       <span class="muted" style="font-size:12px">8개 파트</span>
     </div>
     <div class="pegrid" id="peGrid"></div>
+    <div id="peqTile"></div>
   </div>
 
   <div class="panel hidden" id="detail"></div>
@@ -292,7 +301,7 @@ body.learner .creator-only{display:none!important}
     <div class="msg" id="homeMsg"></div>
     <div id="recWrap" class="muted">아직 기록이 없습니다.</div>
   </div>
-  <footer class="foot">제작자 곽경훈 · 최종 업데이트 2026-12-09 12:31</footer>
+  <footer class="foot">제작자 곽경훈 · 최종 업데이트 2026-12-09 15:25</footer>
   <div class="adminlink" id="adminLink"><button onclick="askPin()">🔒 관리자</button></div>
 </section>
 
@@ -1553,23 +1562,32 @@ visitCount();
 /* ===================== 소방기술사 (8개 파트) ===================== */
 const PE=[{"n": "연소 기초", "t": [["A01", "발화와 연소범위(르샤틀리·Burgess-Wheeler·아레니우스)"], ["A02", "인화·발화 특성치와 산소한계(인화점·MESG·LOI·MOC·가연성도표)"], ["A03", "기체 법칙과 열역학(이상기체·분압법칙·단열압축·카르노·엔탈피)"], ["A04", "전기화재와 전기적 점화원(누전·단락·아크·접속부 과열·반단선)"], ["A05", "정전기(대전·파센의 법칙·정전유도·제전기)"], ["A06", "접지·피뢰·등전위본딩"], ["A07", "연소 형태와 화염(확산·예혼합·연소속도·훈소)"], ["A08", "자연발화·고체 발화와 화재성장(열관성·HRR·화염확산)"], ["A09", "소화 원리와 안전설계 개념(연쇄반응·소화방법·Fail safe)"], ["A10", "열전달과 화재플룸(Fire plume)"], ["A11", "연기와 연소생성물(성층화·독성·감광계수·발연계수)"], ["A12", "연돌효과와 중성대"], ["A13", "방염·고분자·금속화재·식용유화재"]]}, {"n": "건축방재", "t": [["B01", "구획화재 성상(화재가혹도·화재저항·환기인자·표준온도시간곡선)"], ["B02", "Flashover·Backdraft·Rollover와 화재성장속도"], ["B03", "건축물 방화계획"], ["B04", "건축·소방 법령 기초(건축 구분·허가동의·기준 적용·설치 면제)"], ["B05", "무창층·지하층·비상구·연소 우려 개구부·옥상광장"], ["B06", "내장재·마감재와 시험(실물모형·콘칼로리미터)"], ["B07", "방화·내화구조와 방화구획(방화문·셔터·댐퍼·내화채움)"], ["B08", "외벽·수직 연소확대(외단열·Leapfrog·인접건물)"], ["B09", "내화설계와 콘크리트 폭렬·내화시험"], ["B10", "피난계획과 피난로(인간본능·NFPA 101·직통계단·출구·복도·피난계단)"], ["B11", "피난안전구역·선큰·피난기구·인명구조기구·소방관진입창"], ["B12", "피난용·비상용 승강기와 승강장 배연"], ["B13", "성능위주설계와 화재·피난 시뮬레이션"], ["B14", "초고층·지하연계 복합건축물과 다중이용업소"], ["B15", "화재안전 행정과 위험평가(화재안전조사·임시소방시설·피트층)"], ["B16", "연기제어와 배연"]]}, {"n": "폭발·방폭", "t": [["C01", "폭발 기초와 폭연·폭굉·폭주반응"], ["C02", "BLEVE와 LNG 저장탱크(Rollover·고팽창포)"], ["C03", "분진폭발과 분진방폭"], ["C04", "불활성화(Inerting)와 퍼지"], ["C05", "위험장소 구분과 방폭전기설비"], ["C06", "폭발방호(화염방지기·통기관·폭발억제)"]]}, {"n": "위험물", "t": [["C07", "화학 기초(탄화수소·결합·플라스틱 합성)"], ["C08", "위험물 분류·표지(NFPA 704·GHS·MSDS·특수가연물)"], ["C09", "류별 위험물 특성(알킬알루미늄·특수인화물·알코올·유기과산화물·수소)"], ["C10", "독성 평가(VHI·FED·Haber 법칙)"], ["C11", "액체 화재(Pool·Jet·Flash fire, 중질유 탱크)"], ["C12", "위험물 제조소등 시설기준(안전거리·보유공지·방유제·소화난이도)"], ["C13", "공정안전과 위험성평가(LOPA·TNT 당량·PSM·하인리히)"]]}, {"n": "소방기계 1", "t": [["D01", "유체역학 기초(연속·베르누이·토리첼리·사이펀)"], ["D02", "배관 마찰손실(Darcy-Weisbach·Hazen-Williams·Hardy Cross)"], ["D03", "소방시설 개념과 소화기구·소화수조"], ["D04", "물 소화약제의 특성과 첨가제"], ["D05", "배관 재료와 부식·방식"], ["D06", "가압송수장치와 펌프 이상현상(공동현상·수격·서징)"], ["D07", "소방펌프 성능시험과 유량 측정"]]}, {"n": "소방기계 2", "t": [["D08", "옥내·옥외소화전과 노즐 계산"], ["D09", "스프링클러 헤드 특성(RTI·K-factor·ESFR·살수 이상)"], ["D10", "스프링클러설비 종류와 밸브(건식·준비작동·탬퍼)"], ["D11", "스프링클러 설치기준·수원·배관"], ["D12", "수리계산(규약배관·수리계산·동압)"], ["D13", "간이스프링클러·고층·지하구·공동주택 화재안전기준"], ["D14", "물분무·미분무 소화설비"], ["E01", "포소화설비(약제·혼합방식·방출구·고팽창포)"], ["E02", "강화액·고체에어로졸·분말 소화설비"], ["E03", "이산화탄소 소화설비"], ["E04", "소화약제와 환경(GWP·ODP·키갈리)"], ["E05", "할로겐화합물·불활성기체 약제와 설계농도"], ["E06", "가스계 시험·기동·저장용기와 문제점"], ["E07", "송풍기와 풍량제어"], ["E08", "부속실 제연(차압·급기량·과압·TAB)"], ["E09", "거실 제연(배출량·Hinkley·Plug Holing)"], ["E10", "덕트 설계와 제연 성능확인(Hot Smoke Test·CONTAM)"]]}, {"n": "소방전기", "t": [["F01", "감지 원리와 열감지기"], ["F02", "연기감지기(이온화·광전·분리형·공기흡입형)"], ["F03", "불꽃·아날로그·특수 감지기"], ["F04", "경계구역·소방배선·전압강하"], ["F05", "수신기·제어반과 비화재보"], ["F06", "경보·비상방송·음향"], ["F07", "가스누설경보·화재알림·자동화재속보"], ["F08", "유도등과 조명"], ["F09", "비상콘센트·무선통신보조설비"], ["F10", "전기 기초(법칙·전력·전동기·역률·변압기·인버터)"], ["F11", "비상전원·발전기·UPS·축전지"], ["F12", "리튬이온·전기저장시설·전기차·연료전지"], ["F13", "전력품질과 전기 점화원(고조파·수용률·아크)"]]}, {"n": "화재·기타", "t": [["G01", "대상별 화재(지하구·주차장·물류창고·발전소·데이터센터 등)"], ["G02", "산불과 화재선풍·방화"], ["G03", "터널 화재와 제연"], ["G04", "지진과 소방시설 내진설계"], ["G05", "화재조사(NFPA 921·화재패턴·아크매핑)"], ["G06", "소방 감리·건설관리·안전관리(CM·BIM·VE·소방계획서)"]]}];
 function renderPE(){ const g=document.getElementById('peGrid'); if(!g) return;
-  g.innerHTML=PE.map((p,i)=>`<button class="petile" onclick="peOpen(${i})"><div class="no">PART ${i+1}</div><div class="nm">${esc(p.n)}</div><div class="st">${p.t[0][0]}~${p.t[p.t.length-1][0]} · ${p.t.length}개 주제</div></button>`).join(''); }
+  g.innerHTML=PE.map((p,i)=>`<button class="petile" onclick="peOpen(${i})"><div class="no">PART ${i+1}</div><div class="nm">${esc(p.n)}</div><div class="st">${p.t[0][0]}~${p.t[p.t.length-1][0]} · ${p.t.length}개 주제</div></button>`).join('');
+  const q=document.getElementById('peqTile'); if(q) q.innerHTML=`<button class="petile peq" onclick="peqOpen()"><div class="no">기출문제집</div><div class="nm">📄 소방기술사 기출문제집</div><div class="st">제${PEQ[0]}회~제${PEQ[PEQ.length-1]}회 · ${PEQ.length}개 회차 문제지 (큐넷 공개문제)</div></button>`; }
+/* 소방기술사 기출문제지: pe_exam/PE{회차}.pdf 파일을 index.html과 같은 곳에 함께 올려야 합니다 */
+const PEQ=[126,127,128,129,130,131,132,133,134,135,136,137,138,139,140];
+function peqOpen(noPush){
+  document.getElementById('peSub').textContent='소방기술사 · 기출문제집';
+  document.getElementById('peTitle').textContent='소방기술사 기출문제집';
+  document.getElementById('peToc').innerHTML=`<li class="muted pqnote">큐넷에서 공개한 회차별 문제지(PDF)입니다. '보기'는 새 창에서 열고, '다운로드'는 파일로 저장합니다.</li>`+PEQ.map(n=>{ const f=`pe_exam/PE${n}.pdf`; return `<li class="pq"><span class="code rd">제${n}회</span><span class="tt">제${n}회 소방기술사 문제지</span><span class="peact"><a class="btn sm" href="${f}" target="_blank" rel="noopener">보기</a><a class="btn sm primary" href="${f}" download="제${n}회_소방기술사_문제지.pdf">⬇ 다운로드</a></span></li>`; }).join('');
+  document.getElementById('peNav').innerHTML=`<button class="btn sm" onclick="peOpen(${PE.length-1})">← PART ${PE.length} ${esc(PE[PE.length-1].n)}</button><span></span>`;
+  show('pe'); if(!noPush){ try{ history.pushState({pe:'q'},'','#peq'); }catch(e){} } }
 function peTitleHTML(t){ const m=t.match(/^(.*?)(\(.*\))$/); return m?`${esc(m[1])} <small>${esc(m[2])}</small>`:esc(t); }
 function peOpen(i,noPush){ const p=PE[i]; if(!p) return;
   document.getElementById('peSub').textContent=`소방기술사 · PART ${i+1}`;
   document.getElementById('peTitle').textContent=p.n;
   document.getElementById('peToc').innerHTML=p.t.map(([c,t])=>`<li><span class="code">${c}</span><span class="tt">${peTitleHTML(t)}</span></li>`).join('');
-  document.getElementById('peNav').innerHTML=(i>0?`<button class="btn sm" onclick="peOpen(${i-1})">← PART ${i} ${esc(PE[i-1].n)}</button>`:'<span></span>')+(i<PE.length-1?`<button class="btn sm" onclick="peOpen(${i+1})">PART ${i+2} ${esc(PE[i+1].n)} →</button>`:'');
+  document.getElementById('peNav').innerHTML=(i>0?`<button class="btn sm" onclick="peOpen(${i-1})">← PART ${i} ${esc(PE[i-1].n)}</button>`:'<span></span>')+(i<PE.length-1?`<button class="btn sm" onclick="peOpen(${i+1})">PART ${i+2} ${esc(PE[i+1].n)} →</button>`:'<button class="btn sm" onclick="peqOpen()">📄 기출문제집 →</button>');
   show('pe'); if(!noPush){ try{ history.pushState({pe:i},'','#pe'+(i+1)); }catch(e){} } }
 function peHome(){ try{ history.pushState(null,'',location.pathname+location.search); }catch(e){} show('home'); }
-window.addEventListener('hashchange',()=>{ const m=location.hash.match(/^#pe(\d)$/); if(m&&PE[+m[1]-1]&&document.getElementById('pe').classList.contains('hidden')) peOpen(+m[1]-1,true); });
-window.addEventListener('popstate',e=>{ if(e.state&&e.state.pe!=null) peOpen(e.state.pe,true); else if(!document.getElementById('pe').classList.contains('hidden')){ show('home'); setTimeout(()=>{ const el=document.getElementById('pePanel'); if(el) el.scrollIntoView(); },0); } });
+window.addEventListener('hashchange',()=>{ if(location.hash==='#peq'&&document.getElementById('pe').classList.contains('hidden')){ peqOpen(true); return; } const m=location.hash.match(/^#pe(\d)$/); if(m&&PE[+m[1]-1]&&document.getElementById('pe').classList.contains('hidden')) peOpen(+m[1]-1,true); });
+window.addEventListener('popstate',e=>{ if(e.state&&e.state.pe==='q') peqOpen(true); else if(e.state&&e.state.pe!=null) peOpen(e.state.pe,true); else if(!document.getElementById('pe').classList.contains('hidden')){ show('home'); setTimeout(()=>{ const el=document.getElementById('pePanel'); if(el) el.scrollIntoView(); },0); } });
 renderPE();
-setTimeout(()=>{ const m=location.hash.match(/^#pe(\d)$/); if(m&&PE[+m[1]-1]){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({pe:+m[1]-1},'','#pe'+m[1]); }catch(e){} peOpen(+m[1]-1,true); } },0);
+setTimeout(()=>{ if(location.hash==='#peq'){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({pe:'q'},'','#peq'); }catch(e){} peqOpen(true); return; } const m=location.hash.match(/^#pe(\d)$/); if(m&&PE[+m[1]-1]){ try{ history.replaceState(null,'',location.pathname+location.search); history.pushState({pe:+m[1]-1},'','#pe'+m[1]); }catch(e){} peOpen(+m[1]-1,true); } },0);
 
 renderHome();
 if(LEARNER && /^https?:/.test(location.protocol)){
-  window.APP_BUILD='2026-12-09 12:31';
+  window.APP_BUILD='2026-12-09 15:25';
   let lastAt=null, pendingReload=null;
   const onHome=()=>!document.getElementById('home').classList.contains('hidden');
   const stamp=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
